@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>APEX &mdash; Urban Living Redefined</title>
+    <meta
+      name="description"
+      content="APEX — 82 floors of uncompromising luxury. Discover studio, penthouse, and estate residences with panoramic views, world-class amenities, and bespoke design."
+    />
+    <meta name="theme-color" content="#09090b" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="APEX — Urban Living Redefined" />
+    <meta
+      property="og:description"
+      content="82 floors of uncompromising luxury. Discover studio, penthouse, and estate residences with panoramic views and world-class amenities."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/screenshot.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="APEX — Urban Living Redefined" />
+    <meta
+      name="twitter:description"
+      content="82 floors of uncompromising luxury. Discover studio, penthouse, and estate residences."
+    />
+    <meta name="twitter:image" content="/screenshot.png" />
+
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23c9a87c'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='%2309090b'%3EA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Urbanist:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Critical inline styles — dark bg + loader before CSS bundle loads -->
+    <style>
+      *,
+      ::before,
+      ::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background: #09090b;
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      /* ── Loading screen ── */
+      #apex-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #09090b;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s ease;
+      }
+      #apex-loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+      #apex-loader .loader-wordmark {
+        font-family: "Urbanist", sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: 0.25em;
+        color: #fff;
+        text-transform: uppercase;
+      }
+      #apex-loader .loader-wordmark span {
+        color: #c9a87c;
+      }
+      #apex-loader .loader-bar-track {
+        width: 120px;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      #apex-loader .loader-bar-fill {
+        height: 100%;
+        width: 40%;
+        background: #c9a87c;
+        animation: loaderSlide 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      }
+      @keyframes loaderSlide {
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-zinc-950 text-white font-body overflow-x-hidden">
+    <!-- Loading screen -->
+    <div id="apex-loader" aria-hidden="true">
+      <div class="loader-wordmark">APE<span>X</span></div>
+      <div class="loader-bar-track"><div class="loader-bar-fill"></div></div>
+    </div>
+
+    <!-- Grain overlay (fixed, pointer-events-none) -->
+    <div
+      class="grain-overlay fixed inset-0 z-[60] pointer-events-none"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Video background -->
+    <div class="fixed inset-0 z-0">
+      <video class="video-bg" autoplay muted loop playsinline>
+        <source src="/videos/skyline.mp4" type="video/mp4" />
+        <source src="/videos/skyline.webm" type="video/webm" />
+      </video>
+      <div class="absolute inset-0 overlay-gradient"></div>
+      <div
+        class="absolute inset-0"
+        style="
+          background: radial-gradient(
+            ellipse at 25% 60%,
+            transparent 25%,
+            rgba(0, 0, 0, 0.45) 100%
+          );
+        "
+      ></div>
+    </div>
+
+    <!-- App mount point — components render here -->
+    <div id="app"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --color-accent: #c9a87c;
+  --color-accent-light: #d4ba94;
+  --color-accent-dark: #a88a5e;
+}
+
+/* ─── Module imports ───────────────────────────────────────── */
+@import "./styles/base.css";
+@import "./styles/navbar.css";
+@import "./styles/animations.css";
+@import "./styles/buttons.css";
+@import "./styles/form.css";

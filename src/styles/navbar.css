@@ -1,0 +1,27 @@
+@layer components {
+  .nav-scrolled {
+    background: rgba(6, 6, 6, 0.78);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .nav-link {
+    @apply relative inline-block text-sm font-medium tracking-wide;
+    color: rgba(255, 255, 255, 0.55);
+    transition: color 0.3s ease;
+  }
+  .nav-link:hover {
+    color: rgba(255, 255, 255, 0.95);
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute left-0 w-0 h-px;
+    bottom: -4px;
+    background: var(--color-accent);
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+}

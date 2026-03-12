@@ -1,0 +1,60 @@
+@layer components {
+  .form-label {
+    @apply block mb-2 font-display font-medium uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .form-input {
+    @apply w-full rounded-lg font-body text-sm text-white outline-none;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition:
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .form-input::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+  }
+  .form-input:focus {
+    border-color: rgba(201, 168, 124, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: 0 0 0 1px rgba(201, 168, 124, 0.15);
+  }
+  .form-input.error {
+    border-color: rgba(239, 68, 68, 0.4);
+  }
+
+  textarea.form-input {
+    @apply resize-none;
+  }
+
+  .form-error {
+    @apply hidden mt-1.5 font-body tracking-wide;
+    font-size: 0.72rem;
+    color: rgba(239, 68, 68, 0.65);
+  }
+  .form-error.show {
+    @apply block;
+  }
+
+  #form-success {
+    display: none;
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  #form-success.show {
+    display: block;
+    margin-top: 1.25rem;
+    animation: successReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  @keyframes successReveal {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
